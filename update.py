@@ -6,11 +6,11 @@ from pathlib import Path
 from html import escape
 
 groups = {
-    'Hardware & scent': ['physical-computing','arduino','hardware','open-source-hardware','pcb-design','olfaction','scent','esp32'],
-    'Teaching & coursework': ['teaching','education','coursework','course'],
-    'Games & creative code': ['creative-coding','game','games','tic-80','processing'],
-    'Web & design': ['web','web-design','website','design'],
-    'Other projects': []
+    'physical stuff': ['physical-computing','arduino','hardware','open-source-hardware','pcb-design','olfaction','scent','esp32'],
+    'teaching & class stuff': ['teaching','education','coursework','course'],
+    'game stuff': ['creative-coding','game','games','tic-80','processing'],
+    'web stuff': ['web','web-design','website','design'],
+    'other stuff': []
 }
 # Repository, display name, description, optional live site
 entries = [
@@ -18,7 +18,7 @@ entries = [
 ('MistMaker','MistMaker','Arduino library for mist control, current sensing and battery monitoring'),
 ('MachineScent','Machine Scent','Designs that translate computer activity into scent'),
 ('ScentMapping','Scent Mapping','Collects the words people use to describe smells'),
-('HeadsUpDispaly','Heads Up Display','A physical display above the head that signals a new idea')],
+('HeadsUpDispaly','Heads Up Display','A display that sits above my head and lights up when I have an idea')],
 [
 ('opencall','Open Call','Course site for NYU Tisch Interactive Media Arts','opencall'),
 ('DanceOnE-Textbook','danceON','A digital textbook built with Quarto','DanceOnE-Textbook'),
@@ -34,10 +34,10 @@ entries = [
 ('quarantine','Quarantine','A game written in Lua'),
 ('helloworld','Hello World','A room for the Hello World character')],
 [
-('clean','Clean','A website that reflects the state of my bag'),
+('clean','Clean','A website about what’s in my bag'),
 ('invitation','Senior Thesis Show','An invitation to my senior thesis exhibition'),
 ('weddingInivitation','Wedding Invitation','A web invitation styled with CSS'),
-('vendingGiftCard','Vending Gift Card','A browser-based gift card'),
+('vendingGiftCard','Vending Gift Card','Five professional identities for sale in vending shuang'),
 ('RE-FEST','RE-FEST','Festival assets')]]
 catalog = {row[0]: (group, *row[1:]) for group, rows in zip(groups, entries) for row in rows}
 
@@ -53,19 +53,27 @@ def directory(repos):
         if n in catalog:
             group, title, desc, *site = catalog[n]
         else:
-            group = next((g for g,t in groups.items() if set(t).intersection(r['topics'])), 'Other projects')
+            group = next((g for g,t in groups.items() if set(t).intersection(r['topics'])), 'other stuff')
             title, site = n, []
             desc = ' '.join((r['description'] or r['language'] or '').split())
             desc = re.sub(r'([\\*_`~\[\]|])', r'\\\1', escape(desc[:135])) + ('…' if len(desc)>135 else '')
-        line = f'- [**{title}**](https://github.com/owochel/{n})'
+        line = f'- [{title}](https://github.com/owochel/{n})'
         if desc:
             line += ' — ' + desc
         if site:
-            line += f' · [Visit site](https://owochel.github.io/{site[0]}/)'
+            line += f' · [site ↗](https://owochel.github.io/{site[0]}/)'
         sections[group].append(line)
     if not any(sections.values()):
         raise ValueError('Empty response')
-    return '\n\n'.join('### '+k+'\n\n'+'\n'.join(rows) for k,rows in sections.items() if rows)
+    blocks = []
+    for k, rows in sections.items():
+        if not rows:
+            continue
+        if k == 'physical stuff':
+            blocks.append('### ' + k + '\n\n' + '\n'.join(rows))
+        else:
+            blocks.append(f'<details>\n<summary><b>{k}</b>　({len(rows)})</summary>\n\n' + '\n'.join(rows) + '\n\n</details>')
+    return '\n\n'.join(blocks)
 
 if __name__ == '__main__':
     pages = json.loads(subprocess.check_output(['gh','api','--paginate','--slurp','users/owochel/repos?per_page=100&type=owner']))
