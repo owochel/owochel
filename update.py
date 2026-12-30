@@ -7,47 +7,45 @@ from pathlib import Path
 
 OWNER = "owochel"
 # Featured above the directory. Keep the feature text and its links hand-edited.
-FEATURED = {"stanchion", "mistmaker"}
+FEATURED = {"stanchion", "mistmaker", "opencall", "vendinggiftcard"}
 START, END = "<!-- directory:start -->", "<!-- directory:end -->"
 # First matching topic wins for new public repositories.
 TOPICS = {
+    "Web projects": {"web", "web-design", "website", "web-app", "nextjs", "react", "django", "leaflet"},
     "Robotics": {"robotics", "robot", "omniwheel", "motor-control", "ros2", "mechatronics"},
     "Physical computing": {"physical-computing", "arduino", "hardware", "open-source-hardware",
                            "pcb-design", "olfaction", "scent", "esp32", "electronics"},
     "Creative coding & games": {"creative-coding", "game", "games", "tic-80", "processing"},
     "Teaching & coursework": {"teaching", "education", "coursework", "course"},
-    "Web projects": {"web", "web-design", "website", "design"},
     "Other experiments": set(),
 }
 # Each entry gives a title, short description and optional link label for GitHub Pages.
 PROJECTS = {
     "Physical computing": {
-        "MachineScent": ("Machine Scent", "Using desktop activity to trigger a programmable scent diffuser"),
-        "ScentMapping": ("Scent Mapping", "A web tool for collecting descriptions of scents"),
-        "HeadsUpDispaly": ("Heads Up Display", "A wearable display for signaling a new idea"),
+        "MachineScent": ("Machine Scent", "Desktop activity triggers a scent diffuser"),
+        "HeadsUpDispaly": ("Heads Up Display", "Wearable idea indicator"),
     },
     "Creative coding & games": {
-        "10PRINT": ("10 PRINT", "Interactive maze generation with Lua and TIC-80", "Try it"),
-        "Turing-Machine-Simulator": ("Turing Machine Simulator", "A visual model of computation in TIC-80", "Run it"),
-        "l-enfer-c-est-les-autres": ("L’enfer, c’est les autres", "A Processing game set inside a spinning box"),
-        "JOURNEY-TO-THE-WEST": ("Journey to the West", "A VBA adaptation of The Oregon Trail"),
-        "pitfall": ("Pitfall!", "A TIC-80 remake of the Atari game", "Play"),
-        "quarantine": ("Quarantine", "A game written in Lua", "Play"),
-        "helloworld": ("Hello World", "A virtual room built in TIC-80", "Explore"),
+        "10PRINT": ("10 PRINT", "Generative mazes in Lua", "Try it"),
+        "Turing-Machine-Simulator": ("Turing Machine Simulator", "Interactive computing model in TIC-80", "Run it"),
+        "l-enfer-c-est-les-autres": ("L’enfer, c’est les autres", "3D arcade game in Processing"),
+        "JOURNEY-TO-THE-WEST": ("Journey to the West", "The Oregon Trail reimagined in VBA"),
+        "pitfall": ("Pitfall!", "TIC-80 remake", "Play"),
+        "quarantine": ("Quarantine", "Lua game", "Play"),
+        "helloworld": ("Hello World", "Virtual room in TIC-80", "Explore"),
     },
     "Teaching & coursework": {
-        "opencall": ("Open Call", "Course I taught at NYU Tisch Interactive Media Arts", "Course site"),
-        "DanceOnE-Textbook": ("danceON", "A Quarto textbook on dance and creative coding", "Textbook"),
-        "light": ("Light and Interactivity", "Experiments in lighting and interaction design", "Read"),
-        "ReadingNWritingElectronicTexts": ("Reading and Writing Electronic Text", "Notebooks from Allison Parrish’s course"),
-        "lightandinteractivity": ("GitHub Pages", "A site setup exercise"),
+        "DanceOnE-Textbook": ("danceON", "Dance and creative coding in Quarto", "Textbook"),
+        "light": ("Light and Interactivity", "Interactive lighting experiments", "Read"),
+        "ReadingNWritingElectronicTexts": ("Reading and Writing Electronic Text", "Computational writing notebooks"),
+        "lightandinteractivity": ("GitHub Pages", "Site setup exercise"),
     },
     "Web projects": {
-        "vendingGiftCard": ("vending shuang", "An interactive vending machine that sells professional services as gift cards"),
-        "clean": ("Clean", "A web inventory of everyday objects"),
-        "invitation": ("Senior Thesis Show", "An interactive invitation", "View"),
-        "weddingInivitation": ("Wedding Invitation", "A web invitation styled with CSS"),
-        "RE-FEST": ("RE-FEST", "Digital assets for the RE-FEST festival"),
+        "ScentMapping": ("Scent Mapping", "Crowdsourced scent descriptions"),
+        "clean": ("Clean", "Inventory of everyday objects"),
+        "invitation": ("Senior Thesis Show", "Interactive exhibition invitation", "View"),
+        "weddingInivitation": ("Wedding Invitation", "CSS invitation"),
+        "RE-FEST": ("RE-FEST", "Festival assets"),
     },
 }
 
@@ -83,8 +81,6 @@ def directory(repos):
             line += " — " + detail
         if link and repo.get("has_pages"):
             line += f" · [{link[0]}](https://{OWNER}.github.io/{name}/)"
-        if name == "vendingGiftCard":
-            line += " · [Visit](https://main--vendingshuang.netlify.app/)"
         sections[group].append(line)
     blocks = []
     for group, lines in sections.items():
