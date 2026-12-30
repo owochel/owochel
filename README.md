@@ -1,4 +1,9 @@
-[![shuang cai · creative technology and engineering · robotics, electronics and creative code · selected projects](art/shuang.png)](https://shuangcai.cargo.site/)
+<a href="https://shuangcai.cargo.site/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="art/shuang.png">
+    <img src="art/shuang.gif" width="100%" alt="shuang cai · creative technology and engineering · selected projects">
+  </picture>
+</a>
 
 ### [Stanchion](https://github.com/owochel/stanchion)
 
