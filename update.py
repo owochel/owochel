@@ -7,7 +7,7 @@ from pathlib import Path
 
 OWNER = "owochel"
 # Featured above the directory. Keep the feature text and its links hand-edited.
-FEATURED = {"stanchion", "mistmaker", "machinescent"}
+FEATURED = {"stanchion", "mistmaker"}
 START, END = "<!-- directory:start -->", "<!-- directory:end -->"
 # First matching topic wins for new public repositories.
 TOPICS = {
@@ -22,31 +22,32 @@ TOPICS = {
 # Each entry gives a title, short description and optional link label for GitHub Pages.
 PROJECTS = {
     "Physical computing": {
-        "ScentMapping": ("Scent Mapping", "Collecting the words people use to describe smells"),
-        "HeadsUpDispaly": ("Heads Up Display", "A wearable display that lights up when I have an idea"),
+        "MachineScent": ("Machine Scent", "Using desktop activity to trigger a programmable scent diffuser"),
+        "ScentMapping": ("Scent Mapping", "A web tool for collecting descriptions of scents"),
+        "HeadsUpDispaly": ("Heads Up Display", "A wearable display for signaling a new idea"),
     },
     "Creative coding & games": {
-        "10PRINT": ("10 PRINT", "An interactive color variation on the classic maze generator", "Try it"),
-        "Turing-Machine-Simulator": ("Turing Machine Simulator", "A Turing machine in TIC-80", "Run it"),
+        "10PRINT": ("10 PRINT", "Interactive maze generation with Lua and TIC-80", "Try it"),
+        "Turing-Machine-Simulator": ("Turing Machine Simulator", "A visual model of computation in TIC-80", "Run it"),
         "l-enfer-c-est-les-autres": ("L’enfer, c’est les autres", "A Processing game set inside a spinning box"),
         "JOURNEY-TO-THE-WEST": ("Journey to the West", "A VBA adaptation of The Oregon Trail"),
         "pitfall": ("Pitfall!", "A TIC-80 remake of the Atari game", "Play"),
         "quarantine": ("Quarantine", "A game written in Lua", "Play"),
-        "helloworld": ("Hello World", "A room for the Hello World character", "Explore"),
+        "helloworld": ("Hello World", "A virtual room built in TIC-80", "Explore"),
     },
     "Teaching & coursework": {
-        "opencall": ("Open Call", "NYU Tisch Interactive Media Arts", "Course site"),
-        "DanceOnE-Textbook": ("danceON", "An introduction to dance and code", "Textbook"),
-        "light": ("Light and Interactivity", "My journal for Tom Igoe’s class", "Read"),
+        "opencall": ("Open Call", "Course I taught at NYU Tisch Interactive Media Arts", "Course site"),
+        "DanceOnE-Textbook": ("danceON", "A Quarto textbook on dance and creative coding", "Textbook"),
+        "light": ("Light and Interactivity", "Experiments in lighting and interaction design", "Read"),
         "ReadingNWritingElectronicTexts": ("Reading and Writing Electronic Text", "Notebooks from Allison Parrish’s course"),
         "lightandinteractivity": ("GitHub Pages", "A site setup exercise"),
     },
     "Web projects": {
-        "vendingGiftCard": ("vending shuang", "Five versions of myself for sale as gift cards"),
-        "clean": ("Clean", "A website about the contents of my bag"),
+        "vendingGiftCard": ("vending shuang", "An interactive vending machine that sells professional services as gift cards"),
+        "clean": ("Clean", "A web inventory of everyday objects"),
         "invitation": ("Senior Thesis Show", "An interactive invitation", "View"),
         "weddingInivitation": ("Wedding Invitation", "A web invitation styled with CSS"),
-        "RE-FEST": ("RE-FEST", "Festival assets"),
+        "RE-FEST": ("RE-FEST", "Digital assets for the RE-FEST festival"),
     },
 }
 
