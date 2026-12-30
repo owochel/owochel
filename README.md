@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-I’m Shuang Cai, a creative technologist and electronics engineer working across robotics, embedded systems and web development. I’m a PhD student at Cornell University and previously designed product electronics at Tomorrow Lab.
+I’m shuang cai, a creative technologist and electronics engineer working across robotics, embedded systems and web development. I’m a PhD student at Cornell University and previously designed product electronics at Tomorrow Lab.
 
 [Portfolio](https://shuangcai.cargo.site/) · [CV](https://docs.google.com/document/d/1ckG8IuO2gF8t7Btzcph_PMOFzm5h0_l-OeMkAoEUMBE/view) · [Contact](https://shuangcai.cargo.site/about)
 
