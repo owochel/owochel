@@ -6,10 +6,11 @@ from pathlib import Path
 from html import escape
 
 groups = {
-    'physical stuff': ['physical-computing','arduino','hardware','open-source-hardware','pcb-design','olfaction','scent','esp32'],
+    'electronics & physical computing': ['physical-computing','arduino','hardware','open-source-hardware','pcb-design','olfaction','scent','esp32'],
     'teaching & class stuff': ['teaching','education','coursework','course'],
-    'game stuff': ['creative-coding','game','games','tic-80','processing'],
+    'creative coding & games': ['creative-coding','game','games','tic-80','processing'],
     'web stuff': ['web','web-design','website','design'],
+    'robotics stuff': ['robotics','robot','omniwheel','motor-control','ros2','mechatronics'],
     'other stuff': []
 }
 # Repository, display name, description, optional live site
@@ -46,14 +47,14 @@ def directory(repos):
     for r in repos:
         n = r['name']
         if (r['owner']['login'] != 'owochel' or r['visibility'] != 'public'
-                or r['fork'] or n.lower() == 'owochel' or n == 'vending' and not r['size']):
+                or r['fork'] or n.lower() in ('owochel', 'stanchion') or n == 'vending' and not r['size']):
             continue
         if not re.fullmatch(r'[A-Za-z0-9_.-]+', n):
             raise ValueError(n)
         if n in catalog:
             group, title, desc, *site = catalog[n]
         else:
-            group = next((g for g,t in groups.items() if set(t).intersection(r['topics'])), 'other stuff')
+            group = next((g for g in dict.fromkeys(['robotics stuff', *groups]) if set(groups[g]).intersection(r['topics'])), 'other stuff')
             title, site = n, []
             desc = ' '.join((r['description'] or r['language'] or '').split())
             desc = re.sub(r'([\\*_`~\[\]|])', r'\\\1', escape(desc[:135])) + ('…' if len(desc)>135 else '')
@@ -69,7 +70,10 @@ def directory(repos):
     for k, rows in sections.items():
         if not rows:
             continue
-        if k == 'physical stuff':
+        if k == 'electronics & physical computing':
+            rows.insert(1, '- [Programmable Mist Maker](https://github.com/Dav1dyang/Programmable-Mist-Maker) — The circuit behind the library, built with David Yang around a XIAO ESP32-C6 and an ultrasonic piezo disc')
+            rows.insert(2, '- [Vape Synth](https://shuangcai.cargo.site/elf-synth-1) — Analog and digital synthesizers made from discarded vapes with David Rios and Kari Love')
+        if k in ('electronics & physical computing', 'robotics stuff'):
             blocks.append('### ' + k + '\n\n' + '\n'.join(rows))
         else:
             blocks.append(f'<details>\n<summary><b>{k}</b>　({len(rows)})</summary>\n\n' + '\n'.join(rows) + '\n\n</details>')
@@ -83,4 +87,10 @@ if __name__ == '__main__':
     start, end = '<!-- directory:start -->', '<!-- directory:end -->'
     before, rest = path.read_text().split(start)
     _, after = rest.split(end)
+    link = '[owochel/stanchion](https://github.com/owochel/stanchion)'
+    if link in before:
+        public = any(r['name'].lower() == 'stanchion' and r['visibility'] == 'public' for r in rows)
+        before = before.replace(link + ' · access required', link)
+        if not public:
+            before = before.replace(link, link + ' · access required')
     path.write_text(before + start + '\n\n' + directory(rows) + '\n\n' + end + after)

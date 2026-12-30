@@ -1,29 +1,22 @@
-[![shuang cai — curator, coder, artist and more. Three identity gift cards from vending shuang.](art/shuang.png)](https://shuangcai.cargo.site/)
+[![shuang cai — creative technology and engineering. Artist, Creative Technologist and Electronic Engineer cards from vending shuang.](art/shuang.png)](https://shuangcai.cargo.site/)
 
-In [**vending shuang**](https://main--vendingshuang.netlify.app/) (2024), I put five versions of myself up for sale. Pick a gift card and you get some of my time. [Here’s the code for the cards.](https://github.com/owochel/vendingGiftCard)
+### Stanchion
 
-[artist/maker stuff ↗](https://shuangcai.cargo.site/)　 [curator stuff ↗](https://shuangcai.cargo.site/curatorial)　 [writer stuff ↗](https://shuangcai.cargo.site/writing)　 [academic stuff ↗](https://shuangcai.cargo.site/academic)
+[owochel/stanchion](https://github.com/owochel/stanchion) · access required
 
----
+What if the things that tell you where to stand could move?
 
-### curator stuff
+I’m building three robotic stanchions on omniwheels. Steer one and the others can mirror it in real time or replay its movements a few seconds apart. I call that second mode *caterpillar*.
 
-**2026**　[The Overslept Mayfly](https://latitudegallery.art/exhibitions/98-the-overslept-mayfly-ailyn-lee-and-tianshu-zhang-curated-by-shuang-cai/)　LATITUDE Gallery  
-What does a mayfly dream about? A two-person show with Ailyn Lee and Tianshu Zhang.
-
-**2024**　[Labels? Labels! TBD](https://readcopy.co/More-Than-a-Label)　:iidrr  
-I asked artists to write the wall labels before they finished making the work.
-
-**2023**　[Useless Machine](https://shuangcai.cargo.site/curatorial)　theBlanc  
-23 artists brought together by machines that misbehave.
-
----
+A custom motor controller drives each base. The robots coordinate over ESP-NOW, and a browser map plots their estimated positions. In a separate multiplayer prototype, three people play the stanchions and one plays the human.
 
 <!-- directory:start -->
 
-### physical stuff
+### electronics & physical computing
 
 - [MistMaker](https://github.com/owochel/MistMaker) — Arduino library for mist control, current sensing and battery monitoring
+- [Programmable Mist Maker](https://github.com/Dav1dyang/Programmable-Mist-Maker) — The circuit behind the library, built with David Yang around a XIAO ESP32-C6 and an ultrasonic piezo disc
+- [Vape Synth](https://shuangcai.cargo.site/elf-synth-1) — Analog and digital synthesizers made from discarded vapes with David Rios and Kari Love
 - [Machine Scent](https://github.com/owochel/MachineScent) — Designs that translate computer activity into scent
 - [Scent Mapping](https://github.com/owochel/ScentMapping) — Collects the words people use to describe smells
 - [Heads Up Display](https://github.com/owochel/HeadsUpDispaly) — A display that sits above my head and lights up when I have an idea
@@ -40,7 +33,7 @@ I asked artists to write the wall labels before they finished making the work.
 </details>
 
 <details>
-<summary><b>game stuff</b>　(7)</summary>
+<summary><b>creative coding & games</b>　(7)</summary>
 
 - [10 PRINT](https://github.com/owochel/10PRINT) — A TIC-80 variation on the classic maze generator with interactive color
 - [Turing Machine Simulator](https://github.com/owochel/Turing-Machine-Simulator) — A Turing machine built in TIC-80
@@ -65,4 +58,4 @@ I asked artists to write the wall labels before they finished making the work.
 
 <!-- directory:end -->
 
-[all repositories ↗](https://github.com/owochel?tab=repositories)　 [about shuang ↗](https://shuangcai.cargo.site/about)
+[all repositories ↗](https://github.com/owochel?tab=repositories)　 [more things I make ↗](https://shuangcai.cargo.site/)
